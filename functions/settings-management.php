@@ -76,19 +76,32 @@ function ekvalues_options_validate($input) {
 
     if (is_string($input)) {
         parse_str($input, $parsed);
-        $options = $parsed['ekvalues_options'] ?? [];
+        $options = isset($parsed['ekvalues_options']) ? $parsed['ekvalues_options'] : array();
     } else {
-        $options = isset($input[0]['key']) ? $input : ($input['ekvalues_options'] ?? []);
+        $options = isset($input[0]['key']) ? $input : (isset($input['ekvalues_options']) ? $input['ekvalues_options'] : array());
+    }
+
+    if (!is_array($options)) {
+        return $new_input;
     }
 
     foreach ($options as $pair) {
-        if (!empty($pair['key']) && isset($pair['visibility'])) {
-            $sanitized_key = sanitize_text_field($pair['key']);
-            $sanitized_value = sanitize_text_field($pair['value']);
-            $visibility = sanitize_text_field($pair['visibility']);
-            $new_input[] = array('key' => $sanitized_key, 'value' => $sanitized_value, 'visibility' => $visibility);
+        if (!is_array($pair) || !isset($pair['key']) || !isset($pair['visibility'])) {
+            continue;
         }
+        $sanitized_key = sanitize_text_field((string) $pair['key']);
+        if ($sanitized_key === '') {
+            continue;
+        }
+        $sanitized_value = sanitize_text_field(isset($pair['value']) ? (string) $pair['value'] : '');
+        $visibility = sanitize_text_field((string) $pair['visibility']);
+        $new_input[] = array('key' => $sanitized_key, 'value' => $sanitized_value, 'visibility' => $visibility);
     }
+
+    usort($new_input, function($a, $b) {
+        return strcmp($a['key'], $b['key']);
+    });
+
     return $new_input;
 }
 
@@ -96,14 +109,19 @@ add_action('wp_ajax_ekvalues_save_options', 'ekvalues_save_options');
 function ekvalues_save_options() {
     check_ajax_referer('ekvalues_nonce', 'nonce');
     if (!current_user_can('easy_key_values')) {
-        wp_die('Unauthorized user');
+        wp_send_json_error(esc_html__('Unauthorized user', 'easy-key-values'));
     }
 
-    $existing_options = get_option('ekvalues_options', []);
-    $sanitized_options = ekvalues_options_validate($_POST['options'] ?? '');
+    $raw_options = isset($_POST['options']) ? wp_unslash($_POST['options']) : '';
+    $existing_options = get_option('ekvalues_options', array());
+    if (!is_array($existing_options)) {
+        $existing_options = array();
+    }
+
+    $sanitized_options = ekvalues_options_validate($raw_options);
     foreach ($sanitized_options as &$pair) {
         $existing_pair = ekvalues_array_find($existing_options, function($ep) use ($pair) {
-            return $ep['key'] === $pair['key'];
+            return isset($ep['key']) && $ep['key'] === $pair['key'];
         });
         if ($existing_pair && ($pair['value'] === '******************' || ($pair['value'] === '' && isset($pair['visibility']) && $pair['visibility'] == '0'))) {
             $pair['value'] = $existing_pair['value'];
@@ -115,6 +133,6 @@ function ekvalues_save_options() {
         return strcmp($a['key'], $b['key']);
     });
 
-    update_option('ekvalues_options', $sanitized_options);
+    update_option('ekvalues_options', $sanitized_options, false);
     wp_send_json_success($sanitized_options);
 }

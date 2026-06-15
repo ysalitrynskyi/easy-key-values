@@ -40,7 +40,7 @@ data, and a more efficient development process.
 
 - Requires PHP 7.4+
 - Requires WordPress 5.2+
-- Tested up to: 6.4.3
+- Tested up to: 7.0
 
 1. Upload the `easy-key-values` folder to your `/wp-content/plugins/` directory or install it directly through the
    WordPress admin panel.
@@ -103,6 +103,17 @@ We're looking to make **Easy Key-Values** accessible to even more users by suppo
 This effort not only helps the plugin reach a wider audience but also supports the open-source community in creating tools that are more inclusive and accessible. If you're interested in contributing, please reach out at [ysalitrynskyi+wp@gmail.com](mailto:ysalitrynskyi+wp@gmail.com) or open a Pull Request.
 
 ## Changelog
+
+### 1.1.0
+
+- Compatibility: tested up to WordPress 7.0.
+- Fixed: fatal error on admin screens under the declared minimum PHP 7.4 (replaced the PHP 8 only `str_contains()`).
+- Fixed: value retrieval no longer depends on the stored order of pairs; keys are matched reliably.
+- Fixed: keys equal to `"0"` are now accepted.
+- Added: uninstall cleanup that removes the stored option and the custom capability.
+- Performance: the options entry is no longer autoloaded on every page load; the admin menu icon is cached.
+- Security/robustness: unslash and harden save input; add `rel="noopener noreferrer"` to external links.
+- i18n: more strings are translatable (Russian and Ukrainian updated).
 
 ### 1.0.1
 

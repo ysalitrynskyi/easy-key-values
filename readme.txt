@@ -5,8 +5,8 @@ Email: ysalitrynskyi+wp@gmail.com
 Tags: Custom Fields, Environmental Variables, API Key Management, Configuration Storage, Vault
 Requires PHP: 7.4
 Requires at least: 5.2
-Tested up to: 6.5.3
-Stable tag: 1.0.1
+Tested up to: 7.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,8 +76,23 @@ Define the `EKVALUES_MENU_LOCATION` constant in your `wp-config.php` file. Setti
 
 == Changelog ==
 
+= 1.1.0 =
+* Compatibility: tested up to WordPress 7.0.
+* Fixed: fatal error on admin screens under the declared minimum PHP 7.4 (replaced the PHP 8 only `str_contains()`).
+* Fixed: value retrieval no longer depends on the stored order of pairs; keys are now matched reliably.
+* Fixed: keys equal to "0" are now accepted.
+* Added: uninstall cleanup that removes the stored option and the custom capability.
+* Performance: the options entry is no longer autoloaded on every page load; the admin menu icon is now cached.
+* Security/robustness: unslash and harden input handling on save; add `rel="noopener noreferrer"` to external links.
+* i18n: additional strings are now translatable (Russian and Ukrainian updated).
+
 = 1.0.1 =
 * Test with WordPress 6.5.3
 
 = 1.0.0 =
 * Initial release
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+WordPress 7.0 compatibility plus important reliability fixes (PHP 7.4 fatal, reliable key lookup). Recommended for all users.

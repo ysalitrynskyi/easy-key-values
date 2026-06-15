@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Easy Key-Values 1.0.1\n"
+"Project-Id-Version: Easy Key-Values 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ysalitrynskyi/easy-key-values/issues\n"
 "Last-Translator: Yevhen Salitrynskyi <ysalitrynskyi+wp@gmail.com>\n"
 "Language-Team: Yevhen Salitrynskyi <ysalitrynskyi+wplang@gmail.com>\n"
@@ -126,4 +126,20 @@ msgstr ""
 
 #: functions/settings-management.php:70
 msgid "Add New Pair"
+msgstr ""
+
+#: easy-key-values.php:49
+msgid "Settings"
+msgstr ""
+
+#: easy-key-values.php:50
+msgid "Support"
+msgstr ""
+
+#: easy-key-values.php:59
+msgid "GitHub"
+msgstr ""
+
+#: functions/settings-management.php:99
+msgid "Unauthorized user"
 msgstr ""

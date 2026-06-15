@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.idea/
+*.iml
+.vscode/
+
+# Dependencies / build artifacts
+node_modules/
+vendor/

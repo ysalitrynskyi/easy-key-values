@@ -71,11 +71,9 @@ jQuery(document).ready(function($) {
         if (isVisible) {
             $visibilityInput.val('0');
             $this.removeClass('dashicons-visibility').addClass('dashicons-hidden');
-            $pair.find('textarea').attr('type', 'password');
         } else {
             $visibilityInput.val('1');
             $this.removeClass('dashicons-hidden').addClass('dashicons-visibility');
-            $pair.find('textarea').attr('type', 'text');
         }
         updateIndicator($pair);
     });
@@ -111,20 +109,6 @@ jQuery(document).ready(function($) {
                 $(this).attr('name', name);
             });
         });
-
-        $('.ekvalues-pair').each(function(index) {
-            var keyInput = $(this).find('input[type="text"]').val();
-            if (keyInput === "0") {
-                alert("Key value '0' is not allowed.");
-                isValid = false;
-                return false;
-            }
-        });
-
-        if (!isValid) {
-            disabledInputs.prop('disabled', true);
-            return;
-        }
 
         $('.ekvalues-pair').each(function() {
             var keyInput = sanitizeTextField($(this).find('input[type="text"]').val());
