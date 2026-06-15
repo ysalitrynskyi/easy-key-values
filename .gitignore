@@ -11,3 +11,8 @@ Thumbs.db
 # Dependencies / build artifacts
 node_modules/
 vendor/
+
+# Local credentials / environment (NEVER commit or ship in a zip)
+.env
+.env.*
+*.env
