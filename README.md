@@ -1,3 +1,6 @@
+
+</think>
+
 # Easy Key-Values Plugin for WordPress
 
 Effortlessly manage key-value pairs, save custom settings, and retrieve them across your WordPress site with a shortcode
@@ -7,7 +10,7 @@ or PHP function.
 
 ## Description
 
-**Easy Key-Values** helps you manage key-value pairs.. yes, easily. It lets site managers and developers save settings and use
+**Easy Key-Values** helps you manage key-value pairs. Yes, easily. It lets site managers and developers save settings and use
 them anywhere on their site with shortcode or PHP function. Use it for storing API keys, site settings, or showing
 content simply and quickly. Additionally, the plugin offers the ability to hide sensitive information directly from the
 WordPress admin, enhancing security and privacy.
